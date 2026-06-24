@@ -166,6 +166,7 @@ public class WebhookQueueWorker {
             chunks.add("GENERIC METADATA CHUNK: " + payload.toString());
         }
         return chunks;
+        
     }
 
     private List<Double> fetchRealOllamaEmbedding(String text) {
