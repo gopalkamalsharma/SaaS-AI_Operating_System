@@ -1,0 +1,272 @@
+{
+  "/IngestionStack": [
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals, tsx..."
+      ]
+    }
+  ],
+  "/IngestionStack/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/IngestionStack/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookDLQ/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookDLQ42AE1751"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Queue2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:11:17)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals, tsx..."
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookQueue/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookQueueA9D318EA"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Queue2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:13:26)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals, tsx..."
+      ]
+    }
+  ],
+  "/IngestionStack/EdgeReceiver/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EdgeReceiver605276DE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:18:24)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals, tsx..."
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookApi/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookApi28122C53"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:27:17)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals, tsx..."
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookApi/Account": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookApiAccountF2784AC4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:27:17)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals, tsx..."
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookApi/Endpoint": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookApiEndpoint5B53C9C0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:27:17)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals, tsx..."
+      ]
+    }
+  ],
+  "/IngestionStack/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/IngestionStack/EdgeReceiver/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EdgeReceiverServiceRole4A4C8A06"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:18:24)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals, tsx..."
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookApi/CloudWatchRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookApiCloudWatchRole70E9FA61"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:27:17)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookApi/Deployment/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookApiDeployment5953494Dec1a90bc049df3a1c22ac5dd911f187c"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:27:17)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookApi/DeploymentStage.prod/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookApiDeploymentStageprodF1908D9A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:27:17)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/IngestionStack/EdgeReceiver/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EdgeReceiverServiceRoleDefaultPolicyB3DB4327"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookApi/Default/POST/ApiPermission.IngestionStackWebhookApiACB03C02.POST..": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookApiPOSTApiPermissionIngestionStackWebhookApiACB03C02POST2AA6519F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addMethod in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:28:14)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookApi/Default/POST/ApiPermission.Test.IngestionStackWebhookApiACB03C02.POST..": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookApiPOSTApiPermissionTestIngestionStackWebhookApiACB03C02POST6F8E0EAF"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addMethod in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:28:14)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/IngestionStack/WebhookApi/Default/POST/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebhookApiPOST8052F364"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addMethod in aws-cdk-lib...",
+        "new IngestionStack (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/lib/ingestion-stack.ts:28:14)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:6:1)",
+        "<anonymous> (/Users/gopal/Documents/SaaS/ai-connective-layer/packages/infra/bin/infra.ts:11:2)",
+        "...node internals, tsx..."
+      ]
+    }
+  ]
+}

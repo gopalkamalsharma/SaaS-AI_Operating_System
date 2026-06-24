@@ -1,0 +1,36 @@
+{
+  "version": "54.0.0",
+  "files": {
+    "5118804dbdb7efaaeb7d81cb54dfd3be5662d86df7d01e89231ad859e489ea87": {
+      "displayName": "EdgeReceiver/Code",
+      "source": {
+        "path": "asset.5118804dbdb7efaaeb7d81cb54dfd3be5662d86df7d01e89231ad859e489ea87",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "000000000000-us-east-1-c5d43bb7": {
+          "bucketName": "cdk-hnb659fds-assets-000000000000-us-east-1",
+          "objectKey": "5118804dbdb7efaaeb7d81cb54dfd3be5662d86df7d01e89231ad859e489ea87.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::000000000000:role/cdk-hnb659fds-file-publishing-role-000000000000-us-east-1"
+        }
+      }
+    },
+    "956e2805bed1a7fbdb9da85de2b872cef88a51b5a97bbeda6f4433cb1f172047": {
+      "displayName": "IngestionStack Template",
+      "source": {
+        "path": "IngestionStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "000000000000-us-east-1-b075f755": {
+          "bucketName": "cdk-hnb659fds-assets-000000000000-us-east-1",
+          "objectKey": "956e2805bed1a7fbdb9da85de2b872cef88a51b5a97bbeda6f4433cb1f172047.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::000000000000:role/cdk-hnb659fds-file-publishing-role-000000000000-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

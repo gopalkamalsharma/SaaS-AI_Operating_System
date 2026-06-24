@@ -1,0 +1,408 @@
+{
+ "Resources": {
+  "WebhookDLQ42AE1751": {
+   "Type": "AWS::SQS::Queue",
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookDLQ/Resource"
+   }
+  },
+  "WebhookQueueA9D318EA": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "RedrivePolicy": {
+     "deadLetterTargetArn": {
+      "Fn::GetAtt": [
+       "WebhookDLQ42AE1751",
+       "Arn"
+      ]
+     },
+     "maxReceiveCount": 3
+    },
+    "VisibilityTimeout": 30
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookQueue/Resource"
+   }
+  },
+  "EdgeReceiverServiceRole4A4C8A06": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/EdgeReceiver/ServiceRole/Resource"
+   }
+  },
+  "EdgeReceiverServiceRoleDefaultPolicyB3DB4327": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "sqs:SendMessage",
+        "sqs:GetQueueAttributes",
+        "sqs:GetQueueUrl"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "WebhookQueueA9D318EA",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "EdgeReceiverServiceRoleDefaultPolicyB3DB4327",
+    "Roles": [
+     {
+      "Ref": "EdgeReceiverServiceRole4A4C8A06"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/EdgeReceiver/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "EdgeReceiver605276DE": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-000000000000-us-east-1",
+     "S3Key": "5118804dbdb7efaaeb7d81cb54dfd3be5662d86df7d01e89231ad859e489ea87.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "QUEUE_URL": {
+       "Ref": "WebhookQueueA9D318EA"
+      }
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "EdgeReceiverServiceRole4A4C8A06",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x"
+   },
+   "DependsOn": [
+    "EdgeReceiverServiceRoleDefaultPolicyB3DB4327",
+    "EdgeReceiverServiceRole4A4C8A06"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/EdgeReceiver/Resource",
+    "aws:asset:path": "asset.5118804dbdb7efaaeb7d81cb54dfd3be5662d86df7d01e89231ad859e489ea87",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "WebhookApi28122C53": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Name": "WebhookApi"
+   },
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookApi/Resource"
+   }
+  },
+  "WebhookApiCloudWatchRole70E9FA61": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "apigateway.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+       ]
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookApi/CloudWatchRole/Resource"
+   }
+  },
+  "WebhookApiAccountF2784AC4": {
+   "Type": "AWS::ApiGateway::Account",
+   "Properties": {
+    "CloudWatchRoleArn": {
+     "Fn::GetAtt": [
+      "WebhookApiCloudWatchRole70E9FA61",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "WebhookApi28122C53"
+   ],
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookApi/Account"
+   }
+  },
+  "WebhookApiDeployment5953494Dec1a90bc049df3a1c22ac5dd911f187c": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Automatically created by the RestApi construct",
+    "RestApiId": {
+     "Ref": "WebhookApi28122C53"
+    }
+   },
+   "DependsOn": [
+    "WebhookApiPOST8052F364"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "WebhookApiDeploymentStageprodF1908D9A": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "WebhookApiDeployment5953494Dec1a90bc049df3a1c22ac5dd911f187c"
+    },
+    "RestApiId": {
+     "Ref": "WebhookApi28122C53"
+    },
+    "StageName": "prod"
+   },
+   "DependsOn": [
+    "WebhookApiAccountF2784AC4"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "WebhookApiPOSTApiPermissionIngestionStackWebhookApiACB03C02POST2AA6519F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EdgeReceiver605276DE",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:000000000000:",
+       {
+        "Ref": "WebhookApi28122C53"
+       },
+       "/",
+       {
+        "Ref": "WebhookApiDeploymentStageprodF1908D9A"
+       },
+       "/POST/"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookApi/Default/POST/ApiPermission.IngestionStackWebhookApiACB03C02.POST.."
+   }
+  },
+  "WebhookApiPOSTApiPermissionTestIngestionStackWebhookApiACB03C02POST6F8E0EAF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EdgeReceiver605276DE",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:000000000000:",
+       {
+        "Ref": "WebhookApi28122C53"
+       },
+       "/test-invoke-stage/POST/"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookApi/Default/POST/ApiPermission.Test.IngestionStackWebhookApiACB03C02.POST.."
+   }
+  },
+  "WebhookApiPOST8052F364": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "EdgeReceiver605276DE",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "WebhookApi28122C53",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "WebhookApi28122C53"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/WebhookApi/Default/POST/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/02Qy07DMBBFv4W9M5QUsU9B3SFK+YDKdYYwjR9pxqaKLP87trOgq3tm7rzsFtqXDWwe5I0b1Y+NpjPELy/VKHLqFPnKED8DBhSv37ZCElqacy8h7oNVnpwt1j0fcDbEnKMkSBqIR6drf9WD06SWWlcpCd6eJDN6hq5IjmEX1Ih+JxmFnGiQHm9yyYOQfTdRnfWPnVIuWC/ecNJuMZgxZ++i/KChHrBCbnVhVljHv6P/cX0xV0pJ1CtKKdmhGB/BT8EnYV2PcOHH3/YZnsqvXZiomfNqMgjHVf8ApdQ1sVIBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "IngestionStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "WebhookApiEndpoint5B53C9C0": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "WebhookApi28122C53"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "WebhookApiDeploymentStageprodF1908D9A"
+      },
+      "/"
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
